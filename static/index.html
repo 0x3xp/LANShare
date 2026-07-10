@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANShare // operator console</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      LANShare <small>:: OPERATOR CONSOLE</small>
+    </div>
+    <div class="host-meta" id="hostMeta">
+      <span><span class="label">host</span> <b id="metaHost">—</b></span>
+      <span><span class="label">ip</span> <b id="metaIp">—</b></span>
+      <span><span class="label">os</span> <b id="metaOs">—</b></span>
+      <span><span class="label">status</span> <b id="metaStatus" style="color:var(--phosphor)">LIVE</b></span>
+    </div>
+    <div class="topbar-actions rel-wrap">
+      <button class="icon-btn" id="qrBtn">▣ QR</button>
+      <div class="qr-pop" id="qrPop">
+        <img id="qrImg" alt="QR code">
+        <div class="url" id="qrUrl"></div>
+      </div>
+      <button class="icon-btn" id="mkdirBtn">+ Folder</button>
+      <a class="icon-btn" href="/logout">⏻ Logout</a>
+    </div>
+  </header>
+
+  <!-- Stat strip -->
+  <section class="stat-strip">
+    <div class="stat"><div class="k">Requests</div><div class="v accent" id="statReq">0</div></div>
+    <div class="stat"><div class="k">Uploads</div><div class="v amber" id="statUp">0</div></div>
+    <div class="stat"><div class="k">Downloads</div><div class="v accent" id="statDown">0</div></div>
+    <div class="stat"><div class="k">Data In</div><div class="v" id="statBytesUp">0 B</div></div>
+    <div class="stat"><div class="k">Data Out</div><div class="v" id="statBytesDown">0 B</div></div>
+    <div class="stat"><div class="k">Auth Failures</div><div class="v" id="statAuthFail" style="color:var(--breach)">0</div></div>
+    <div class="stat"><div class="k">Uptime</div><div class="v" id="statUptime">00:00:00</div></div>
+  </section>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- File panel -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>File Exchange</h2>
+        <span id="shareRoot" style="font-size:11px;color:var(--text-faint)"></span>
+      </div>
+
+      <div class="crumbs" id="crumbs"></div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dz-title">Drag &amp; drop files here, or <b>click to browse</b></div>
+        <div>uploads go to the current directory</div>
+        <input type="file" id="fileInput" multiple>
+      </div>
+
+      <div class="upload-progress" id="uploadProgress">
+        <div class="bar-track"><div class="bar-fill" id="uploadBarFill"></div></div>
+        <div class="up-label"><span id="uploadName">—</span><span id="uploadPct">0%</span></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn" id="refreshBtn">↻ Refresh</button>
+        <button class="btn" id="zipBtn">⇩ Download folder (.zip)</button>
+      </div>
+
+      <div class="file-list">
+        <table class="files">
+          <thead>
+            <tr><th>Name</th><th>Size</th><th>Modified</th><th style="text-align:right">Actions</th></tr>
+          </thead>
+          <tbody id="fileRows"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none">// directory empty — drop a file to seed it</div>
+      </div>
+    </section>
+
+    <!-- Console panel -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Live Traffic Log</h2>
+        <div class="console-status"><span class="rec-dot"></span> streaming</div>
+      </div>
+      <div class="console" id="console"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="credit">
+      <span class="sig">built by <b>Piyusha Akash</b> · 0x3xp · ethical hacker / reverse engineer / offensive tool engineer</span>
+    </div>
+    <div class="credit">
+      <a href="https://github.com/0x3xp" target="_blank" rel="noopener">github.com/0x3xp</a>
+      <a href="https://0x3xp.github.io" target="_blank" rel="noopener">0x3xp.github.io</a>
+      <span>engine: LANShare · assembled with Claude</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<div class="modal-backdrop" id="mkdirModal">
+  <div class="modal">
+    <h3>// new folder</h3>
+    <input type="text" id="mkdirName" placeholder="folder name" autocomplete="off">
+    <div class="row">
+      <button class="btn" id="mkdirCancel">Cancel</button>
+      <button class="btn primary" id="mkdirConfirm">Create</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

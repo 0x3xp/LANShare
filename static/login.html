@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LANShare // authenticate</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  body { display: flex; align-items: center; justify-content: center; }
+  .login-box {
+    width: 360px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 30px;
+  }
+  .login-box .brand { justify-content: center; margin-bottom: 4px; }
+  .login-sub { text-align: center; font-size: 11px; color: var(--text-faint); margin-bottom: 22px; }
+  .login-box input {
+    width: 100%; background: var(--void-2); border: 1px solid var(--line); color: var(--text);
+    padding: 11px 12px; border-radius: var(--radius); font-family: var(--font-mono); font-size: 14px;
+    margin-bottom: 14px; letter-spacing: 0.05em;
+  }
+  .login-box input:focus { outline: none; border-color: var(--phosphor-dim); }
+  .login-box button {
+    width: 100%; background: var(--phosphor-dim); border: none; color: #06110a;
+    padding: 11px; border-radius: var(--radius); font-weight: 600; font-family: var(--font-mono); font-size: 13px;
+  }
+  .login-box button:hover { background: var(--phosphor); box-shadow: var(--glow-green); }
+  .err-msg { color: var(--breach); font-size: 12px; text-align: center; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="brand"><span class="dot"></span> LANShare</div>
+    <div class="login-sub">// enter access token to continue</div>
+    <div class="err-msg" id="errMsg" style="display:none">✕ invalid token — access denied</div>
+    <form method="POST" action="/login" id="loginForm">
+      <input type="hidden" name="next" id="nextField" value="/">
+      <input type="password" name="token" placeholder="access token" autofocus autocomplete="off">
+      <button type="submit">Authenticate →</button>
+    </form>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get('error')) document.getElementById('errMsg').style.display = 'block';
+    document.getElementById('nextField').value = params.get('next') || '/';
+  </script>
+</body>
+</html>
